@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+    <h1>Employees</h1>
+    <table border="1" id="employeeTable">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+        </tr>
+    </table>
+
+    <script>
+        const url = 'http://localhost:8080/api/employees';
+
+        // Fetch all employees
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                const table = document.getElementById('employeeTable');
+                data.forEach(emp => {
+                    const row = table.insertRow();
+                    row.insertCell(0).innerText = emp.id;
+                    row.insertCell(1).innerText = emp.name;
+                    row.insertCell(2).innerText = emp.department;
+                    row.insertCell(3).innerText = emp.email;
+                });
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+</body>
+</html>
